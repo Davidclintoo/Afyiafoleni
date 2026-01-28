@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AfyiaFoleni{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#16a34a',   /* green-600 */
+                        secondary: '#0f766e' /* teal-700 */
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-primary">
+                AfyiaFoleni
+            </h1>
+            <div class="space-x-4">
+                <a href="/" class="text-gray-700 hover:text-primary font-medium">
+                    Home
+                </a>
+                <a href="/book/" class="text-gray-700 hover:text-primary font-medium">
+                    Book Appointment
+                </a>
+                <a href="/admin/" class="text-gray-700 hover:text-primary font-medium">
+                    Hospital Admin
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-8">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center text-sm text-gray-500">
+            © {{ year|default:2025 }} AfyiaFoleni · Reducing hospital waiting time in Kenya
+        </div>
+    </footer>
+
+</body>
+</html>

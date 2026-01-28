@@ -1,0 +1,75 @@
+{% extends "core/base.html" %}
+
+{% block title %}Book Appointment | AfyiaFoleni{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white shadow-lg rounded-lg p-6">
+
+    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+        Book Hospital Appointment
+    </h2>
+
+    <form method="post" class="space-y-4">
+        {% csrf_token %}
+
+        <!-- Hospital -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Select Hospital
+            </label>
+            <select name="hospital" required
+                class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary">
+                <option value="">-- Choose Hospital --</option>
+                {% for hospital in hospitals %}
+                    <option value="{{ hospital.id }}">
+                        {{ hospital.name }} – {{ hospital.location }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Department -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Select Department
+            </label>
+            <select name="department" required
+                class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary">
+                <option value="">-- Choose Department --</option>
+                {% for department in departments %}
+                    <option value="{{ department.id }}">
+                        {{ department.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Patient Name -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Patient Name
+            </label>
+            <input type="text" name="name" required
+                class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary"
+                placeholder="Enter full name">
+        </div>
+
+        <!-- Phone -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Phone Number
+            </label>
+            <input type="text" name="phone" required
+                class="w-full border rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary"
+                placeholder="07XXXXXXXX">
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+            class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition">
+            Confirm Booking
+        </button>
+    </form>
+
+</div>
+{% endblock %}
